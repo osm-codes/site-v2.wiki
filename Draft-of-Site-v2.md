@@ -21,10 +21,10 @@ BO      |  334
 ## Monstando jurisdictions_select.json
 
 ```sql
-DROP SCHEMA IF EXISTS test CASCADE;
-CREATE SCHEMA IF NOT EXISTS test; 
-
-CREATE VIEW test.list_select AS
+-- DROP SCHEMA IF EXISTS test CASCADE;
+-- CREATE SCHEMA IF NOT EXISTS test; 
+-- CREATE VIEW test.list_select AS
+WITH list_select AS (
   SELECT country, jsonb_object_agg(state,cities) as jur
   FROM (
     SELECT country,
@@ -43,8 +43,7 @@ CREATE VIEW test.list_select AS
   ) t2
   GROUP BY 1
   ORDER BY 1
-;
-
+)
 SELECT  volat_file_write( 
           '/tmp/jurisdictions_select.json', 
           jsonb_pretty( jsonb_object_agg(country,jur) )
