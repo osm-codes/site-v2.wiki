@@ -56,5 +56,5 @@ sudo chmod 766 /tmp/jurisdictions_select.js
 sudo chown postgres:www-data /tmp/jurisdictions_select.js
 sudo mv /tmp/jurisdictions_select.js /var/www/osm.codes
 # prepends const:
-sudo sed -i  '1s;^;const juridictions=;' /var/www/osm.codes/jurisdictions_select.js
+sudo sed -i  '1s;^;const jurisdictions=;' /var/www/osm.codes/jurisdictions_select.js
 ```
