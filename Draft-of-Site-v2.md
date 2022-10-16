@@ -30,7 +30,7 @@ WITH list_select AS (
     SELECT country,
          state, -- array_agg(DISTINCT state) as states
          --array_agg(jsonb_build_object(isolabel_ext,city)) as cities
-         array_agg(isolabel_ext) as cities
+         array_agg(city) as cities
     FROM  (
       SELECT substr(isolabel_ext,1,2) as country,
            substring(isolabel_ext from '(?<=\-)[^\-]+') as state,
@@ -45,13 +45,16 @@ WITH list_select AS (
   ORDER BY 1
 )
 SELECT  volat_file_write( 
-          '/tmp/jurisdictions_select.json', 
-          jsonb_pretty( jsonb_object_agg(country,jur) )
+          '/tmp/jurisdictions_select.js', 
+          --jsonb_pretty( jsonb_object_agg(country,jur) )
+          jsonb_object_agg(country,jur)::json::text
         )
-FROM test.list_select;
+FROM list_select;
 ```
 ```bash
-sudo chmod 766 /tmp/jurisdictions_select.json
-sudo chown postgres:www-data /tmp/jurisdictions_select.json
-sudo mv /tmp/jurisdictions_select.json /var/www/osm.codes
+sudo chmod 766 /tmp/jurisdictions_select.js
+sudo chown postgres:www-data /tmp/jurisdictions_select.js
+sudo mv /tmp/jurisdictions_select.js /var/www/osm.codes
+# prepends const:
+sudo sed -i  '1s;^;const juridictions=;' /var/www/osm.codes/jurisdictions_select.js
 ```
