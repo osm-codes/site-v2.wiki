@@ -4,9 +4,9 @@ The OSMcodes infrastructure is under testing and construction.
 
 Possuem grade: BR, CO, EC, UY
 
-Possuem geometria: AmLatina,
+Possuem geometria de municípios: AmLatina,
 
-country |  n_geom   
+country |  n_geom
 --------|------
 BO      |  334
  BR      | 5570
@@ -17,3 +17,9 @@ BO      |  334
  SR      |   63
  UY      |  655
  VE      |  349
+
+## Monstando JSONs de seleção HTML
+
+```sql
+select jsonb_object_agg(substr(isolabel_ext,4),1) FROM optim.jurisdiction WHERE isolabel_ext ~ '^BR\-..$';
+```
