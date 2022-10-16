@@ -18,7 +18,7 @@ BO      |  334
  UY      |  655
  VE      |  349
 
-## Monstando jurisdictions_select.json
+## Montando JSON das jurisdições
 
 ```sql
 -- DROP SCHEMA IF EXISTS test CASCADE;
