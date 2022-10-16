@@ -18,8 +18,41 @@ BO      |  334
  UY      |  655
  VE      |  349
 
-## Monstando JSONs de seleção HTML
+## Monstando jurisdictions_select.json
 
 ```sql
-select jsonb_object_agg(substr(isolabel_ext,4),1) FROM optim.jurisdiction WHERE isolabel_ext ~ '^BR\-..$';
+DROP SCHEMA IF EXISTS test CASCADE;
+CREATE SCHEMA IF NOT EXISTS test; 
+
+CREATE VIEW test.list_select AS
+  SELECT country, jsonb_object_agg(state,cities) as jur
+  FROM (
+    SELECT country,
+         state, -- array_agg(DISTINCT state) as states
+         --array_agg(jsonb_build_object(isolabel_ext,city)) as cities
+         array_agg(isolabel_ext) as cities
+    FROM  (
+      SELECT substr(isolabel_ext,1,2) as country,
+           substring(isolabel_ext from '(?<=\-)[^\-]+') as state,
+           substring(isolabel_ext from '[^\-]+$') as city,
+           isolabel_ext
+      FROM optim.jurisdiction
+      WHERE isolabel_ext ~ '^(BR|CO|EC|UY)\-[^\-]+\-' 
+    ) t1 
+    group by 1,2 order by 1,2
+  ) t2
+  GROUP BY 1
+  ORDER BY 1
+;
+
+SELECT  volat_file_write( 
+          '/tmp/jurisdictions_select.json', 
+          jsonb_pretty( jsonb_object_agg(country,jur) )
+        )
+FROM test.list_select;
+```
+```bash
+sudo chmod 766 /tmp/jurisdictions_select.json
+sudo chown postgres:www-data /tmp/jurisdictions_select.json
+sudo mv /tmp/jurisdictions_select.json /var/www/osm.codes
 ```
