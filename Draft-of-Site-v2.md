@@ -58,3 +58,7 @@ sudo mv /tmp/jurisdictions_select.js /var/www/osm.codes
 # prepends const:
 sudo sed -i  '1s;^;const jurisdictions=;' /var/www/osm.codes/jurisdictions_select.js
 ```
+
+## endpoints
+Ver antiga em https://github.com/osm-codes/WS/blob/main/src/conf.nginx
+
