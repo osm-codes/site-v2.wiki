@@ -36,7 +36,8 @@ WITH list_select AS (
            substring(isolabel_ext from '(?<=\-)[^\-]+') as state,
            substring(isolabel_ext from '[^\-]+$') as city,
            isolabel_ext
-      FROM optim.jurisdiction
+      FROM optim.jurisdiction -- full
+      -- FROM (select distinct isolabel_ext  from libosmcodes.coverage where isolabel_ext>'') t0
       WHERE isolabel_ext ~ '^(BR|CO|EC|UY)\-[^\-]+\-' 
     ) t1 
     group by 1,2 order by 1,2
